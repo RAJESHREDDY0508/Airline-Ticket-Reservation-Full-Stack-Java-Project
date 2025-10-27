@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS flights(
+  id SERIAL PRIMARY KEY,
+  code VARCHAR(50) UNIQUE NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  source VARCHAR(50) NOT NULL,
+  destination VARCHAR(50) NOT NULL,
+  travel_date DATE NOT NULL,
+  departure_time TIME NOT NULL,
+  arrival_time TIME NOT NULL,
+  economy_seats INT NOT NULL,
+  business_seats INT NOT NULL,
+  economy_fare DOUBLE PRECISION NOT NULL,
+  business_fare DOUBLE PRECISION NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reservations(
+  id SERIAL PRIMARY KEY,
+  pnr VARCHAR(64) UNIQUE NOT NULL,
+  flight_id BIGINT NOT NULL REFERENCES flights(id) ON DELETE CASCADE,
+  passenger_name VARCHAR(120) NOT NULL,
+  gender VARCHAR(30) NOT NULL,
+  age INT NOT NULL,
+  seat_class VARCHAR(30) NOT NULL,
+  fare_paid DOUBLE PRECISION NOT NULL,
+  booked_at TIMESTAMP NOT NULL,
+  cancelled BOOLEAN DEFAULT FALSE NOT NULL
+);
